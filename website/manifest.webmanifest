@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "MotionBridge",
+  "short_name": "MotionBridge",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1714",
+  "theme_color": "#10251f",
+  "icons": [
+    {
+      "src": "motionbridge-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "motionbridge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "motionbridge.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MotionBridge</title><link rel="stylesheet" href="popup.css"></head><body><main>
+  <header><img src="icons/motionbridge.svg" alt=""><div><b>MotionBridge</b><small>Phone browser controls</small></div></header>
+  <p class="intro">Use the scanner in MotionBridge on your iPhone to connect.</p>
+  <button id="tutorial" class="subtle action">Gesture guide</button>
+  <section id="pairing" hidden>
+    <div id="qr" aria-label="Phone pairing QR code"></div>
+    <p class="room-label">Room <strong id="room-label"></strong></p>
+    <p id="status" role="status">Waiting for your phone…</p>
+    <p class="hint">This popup can close; your phone will stay connected while Firefox is open.</p>
+  </section>
+  <details class="options">
+    <summary>Pairing options</summary>
+    <button id="pair" class="subtle action">Create a new room</button>
+    <button id="copy-phone-url" class="subtle action">Copy phone page address</button>
+  </details>
+  <details class="log">
+    <summary>Session log</summary>
+    <p id="metrics">No events recorded</p>
+    <div class="row"><button class="subtle" id="export">Export</button><button class="subtle" id="clear">Clear</button></div>
+  </details>
+  <script src="qr-code.js"></script><script src="popup.js"></script>
+</main></body></html>

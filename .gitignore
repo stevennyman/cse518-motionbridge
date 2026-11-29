@@ -1,0 +1,33 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+.wrangler/
+
+# Runtime files and logs
+*.log
+*.pid
+*.pid.lock
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+research
+website/*recorder*
+scripts/serve-phone.sh

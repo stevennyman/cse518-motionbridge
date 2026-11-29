@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#10251f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MotionBridge">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="motionbridge.svg" type="image/svg+xml">
+  <link rel="icon" href="motionbridge-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <title>MotionBridge — phone controller</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand"><img class="brand-icon" src="motionbridge.svg" alt=""><div><h1>MotionBridge</h1><p class="component-name">Phone controller</p></div></header>
+    <section class="card connect-card" aria-labelledby="connection-title">
+      <h2 id="connection-title">Pair with your computer</h2>
+      <p id="connection-instructions">Scan the QR code shown in your computer’s browser, or enter its room code below.</p>
+      <button id="scan-qr" class="quiet scan-button" type="button">Scan computer QR code</button>
+      <div id="scanner" class="scanner" hidden>
+        <video id="scanner-video" autoplay muted playsinline></video>
+        <p id="scanner-status" role="status">Starting camera…</p>
+        <button id="stop-scan" class="quiet" type="button">Cancel scan</button>
+      </div>
+      <p class="manual-label">Or enter the room code shown below the desktop QR</p>
+      <div id="room-entry">
+        <label for="room">Pairing code</label>
+        <div class="join-row"><input id="room" maxlength="10" autocomplete="one-time-code" autocapitalize="characters" placeholder="Desktop code"><button id="connect">Pair</button></div>
+      </div>
+      <p id="status" class="status" role="status">Not connected</p>
+    </section>
+    <section class="card controls" aria-label="Phone controls">
+      <button id="enable-motion" class="primary" disabled>Connecting…</button>
+      <button id="recalibrate" class="quiet" disabled>Recalibrate</button>
+      <p id="dictation-status" class="muted dictation-status" role="status" hidden>Dictation setup runs when motion controls are enabled.</p>
+      <p id="dictation-notice" class="dictation-notice" role="status" aria-live="polite" hidden>Dictation on · return phone to portrait to stop</p>
+      <div id="gesture-output" class="gesture-output" aria-live="polite">No gesture yet</div>
+    </section>
+    <details class="card reference">
+      <summary>Gesture reference &amp; pairing</summary>
+      <ul>
+        <li><b>Two near-horizontal flicks in the same direction</b><span>Back or forward</span></li>
+        <li><b>Turn right</b><span>Next control; return near level before repeating</span></li>
+        <li><b>Turn left</b><span>Previous control; return near level before repeating</span></li>
+        <li><b>Hold a forward/back tilt</b><span>Scroll continuously; level the phone to stop</span></li>
+        <li><b>Jab outward</b><span>Activate the highlighted visible control</span></li>
+        <li><b>Two or more quick outward jabs</b><span>Open the browser menu</span></li>
+        <li><b>Hold the phone sideways</b><span>Starts dictation in a focused computer text field; return to portrait to stop</span></li>
+      </ul>
+      <details class="motion-diagnostics">
+        <summary>Motion readout</summary>
+        <p id="motion-readout" class="muted" aria-live="polite">Turn on motion controls to see sensor movement.</p>
+      </details>
+      <p class="muted">Motion controls use motion sensors. The camera opens only when you tap Scan computer QR code.</p>
+      <button id="unpair" class="quiet unpair" type="button">Unpair this phone</button>
+      <p class="muted unpair-help">This forgets the room on this phone. Create a new room on your computer to pair with a fresh code.</p>
+    </details>
+    <footer class="home-help">Keep this page open while using motion controls. For full-screen use, tap Share, then Add to Home Screen.</footer>
+  </main>
+  <script src="config.js"></script><script src="qr-scanner.js"></script><script src="gesture-classifier.js"></script><script src="posture-classifier.js"></script><script src="controller.js"></script>
+</body>
+</html>

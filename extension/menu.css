@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 330px; color: #edf4ee; background: #0c1714; font: 15px/1.45 system-ui, sans-serif; }
+main { max-width: 520px; margin: 0 auto; padding: 24px; }
+header { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+header img { width: 48px; height: 48px; }
+h1 { margin: 0; font-size: 22px; }
+header p, .note { margin: 3px 0 0; color: #b6c5bc; }
+label { display: block; margin-bottom: 7px; font-weight: 650; }
+.address-row { display: flex; gap: 8px; }
+input, button { min-height: 44px; border: 1px solid #38574a; border-radius: 10px; color: inherit; background: #172722; font: inherit; }
+input { flex: 1; min-width: 0; padding: 0 12px; }
+button { padding: 0 16px; cursor: pointer; }
+button:hover, button:focus-visible { outline: 2px solid #a8efc4; outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+.grid button { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; text-align: left; }
+.grid button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-icon { width: 18px; height: 18px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 18px; }
+.note { font-size: 13px; }
+#tab-list { max-height: 260px; overflow: auto; margin-top: -8px; }
+#tab-list[hidden] { display: none; }
+#tab-list button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

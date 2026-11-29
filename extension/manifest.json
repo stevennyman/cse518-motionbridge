@@ -1,0 +1,26 @@
+{
+  "manifest_version": 2,
+  "name": "MotionBridge",
+  "version": "0.1.0",
+  "description": "Control Firefox with coarse movements of a paired phone.",
+  "icons": { "48": "icons/motionbridge.svg", "96": "icons/motionbridge.svg" },
+  "incognito": "spanning",
+  "browser_specific_settings": {
+    "gecko": { "id": "motionbridge@local.project", "strict_min_version": "128.0" }
+  },
+  "permissions": ["tabs", "storage", "search", "bookmarks", "find", "<all_urls>"],
+  "browser_action": {
+    "default_icon": "icons/motionbridge.svg",
+    "default_title": "MotionBridge",
+    "default_popup": "popup.html"
+  },
+  "background": { "scripts": ["background.js"], "persistent": true },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "match_about_blank": true,
+    "match_origin_as_fallback": true,
+    "js": ["menu-icons.js", "menu-overlay.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}

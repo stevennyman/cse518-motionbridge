@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body {
+  width: 330px;
+  margin: 0;
+  color: #edf4ee;
+  background: #0c1714;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { padding: 12px; }
+header { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+header img { width: 34px; height: 34px; }
+header b, header small { display: block; }
+header b { font-size: 16px; }
+header small { margin-top: 1px; color: #b6c5bc; font-size: 11px; }
+.intro { margin: 0 0 8px; color: #c1cec5; }
+#pairing {
+  margin-top: 10px;
+  padding: 9px;
+  border: 1px solid #2a4038;
+  border-radius: 13px;
+  background: #172722;
+  text-align: center;
+}
+#qr { width: 180px; height: 180px; margin: 0 auto 5px; padding: 4px; border-radius: 4px; background: #fff; }
+#qr svg { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.room-label { margin: 1px 0; color: #b6c5bc; font-size: 12px; }
+.room-label strong { color: #edf4ee; font-size: 14px; letter-spacing: .12em; }
+#status { margin: 5px 0 0; color: #a8efc4; font-weight: 650; }
+.hint { margin: 1px 0 0; color: #b6c5bc; font-size: 11px; }
+details { margin-top: 9px; padding-top: 7px; border-top: 1px solid #2a4038; }
+summary { color: #dce9df; font-weight: 650; cursor: pointer; }
+.subtle {
+  padding: 4px 8px;
+  border: 0;
+  color: #b6c5bc;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.subtle.action { display: block; margin: 7px 0 4px; padding: 2px 0; }
+.log p { margin: 7px 0; color: #b6c5bc; font-size: 12px; }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New tab — MotionBridge</title><link rel="stylesheet" href="newtab.css"></head>
+<body><main>
+  <img src="icons/motionbridge.svg" alt="" width="64" height="64">
+  <h1>MotionBridge</h1><p>A fresh place to continue browsing.</p>
+  <form id="address-form"><label for="address">Address or search</label><div class="address-row"><input id="address" type="text" autocomplete="off" autofocus placeholder="Website or search terms"><button>Go</button></div></form>
+  <section class="phone-connection" aria-label="Phone connection">
+    <p id="phone-status" role="status" aria-live="polite">Checking phone connection…</p>
+    <details id="phone-pairing">
+      <summary>Connect phone</summary>
+      <div class="pairing-card">
+        <div id="pairing-qr" aria-label="Phone pairing QR code"></div>
+        <p>Scan the QR code or enter room <strong id="pairing-code"></strong> on your phone.</p>
+      </div>
+    </details>
+  </section>
+  <section class="gesture-summary" aria-label="Gesture summary">
+    <p>Turn right/left: next/previous · Jab: select · Double jab: menu · Side flick twice: back/forward · Tilt forward/back: scroll · Hold sideways: dictate</p>
+    <a href="tutorial.html">Full gesture guide</a>
+  </section>
+  <script src="qr-code.js"></script><script src="menu-icons.js"></script><script src="menu-overlay.js"></script>
+  <script src="content.js"></script><script src="newtab.js"></script>
+</main></body></html>

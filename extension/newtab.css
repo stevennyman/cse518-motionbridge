@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; display: grid; place-items: center; color: #edf4ee; background: radial-gradient(ellipse at top, #19372c, #0c1714 60%); font: 16px/1.5 system-ui, sans-serif; }
+main { width: min(560px, calc(100% - 36px)); text-align: center; }
+h1 { margin: 12px 0 0; font-size: 32px; }
+p { margin: 4px 0 28px; color: #b6c5bc; }
+#phone-status { margin: 14px 0 4px; font-size: 12px; }
+#phone-pairing { width: fit-content; margin: 0 auto; color: #b6c5bc; font-size: 12px; }
+#phone-pairing summary { color: #a8efc4; cursor: pointer; }
+.pairing-card { display: flex; align-items: center; gap: 10px; max-width: 320px; margin: 8px auto 0; padding: 8px; border: 1px solid #38574a; border-radius: 12px; background: #12201b; text-align: left; }
+.pairing-card p { margin: 0; font-size: 12px; }
+.pairing-card strong { color: #edf4ee; letter-spacing: .12em; }
+#pairing-qr { flex: 0 0 104px; width: 104px; height: 104px; padding: 3px; border-radius: 4px; background: #fff; }
+#pairing-qr svg { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+label { display: block; margin-bottom: 8px; text-align: left; font-weight: 650; }
+.address-row { display: flex; gap: 8px; }
+input, button { min-height: 48px; border: 1px solid #38574a; border-radius: 11px; color: inherit; background: #172722; font: inherit; }
+input { flex: 1; min-width: 0; padding: 0 14px; }
+button { padding: 0 16px; cursor: pointer; }
+button:hover, button:focus-visible { outline: 2px solid #a8efc4; outline-offset: 2px; }
+.gesture-summary { margin-top: 14px; color: #b6c5bc; font-size: 12px; line-height: 1.5; }
+.gesture-summary p { margin: 0 0 6px; }
+.gesture-summary a { color: #a8efc4; }
