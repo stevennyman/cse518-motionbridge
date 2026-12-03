@@ -16,6 +16,7 @@
   },
   "background": { "scripts": ["background.js"], "persistent": true },
   "chrome_url_overrides": { "newtab": "newtab.html" },
+  "chrome_settings_overrides": { "homepage": "newtab.html" },
   "content_scripts": [{
     "matches": ["<all_urls>"],
     "match_about_blank": true,
