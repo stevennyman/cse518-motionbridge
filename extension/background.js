@@ -264,6 +264,35 @@ function handleCommand(message) {
   sendToPage(message);
 }
 api.runtime.onMessage.addListener((message, sender) => {
+  if (message.type === 'replace-newtab-loader') {
+    const loaderTab = sender.tab;
+    if (!loaderTab?.id || sender.url !== api.runtime.getURL('newtab-loader.html')) return false;
+    return (async () => {
+      let replacementTab;
+      try {
+        replacementTab = await api.tabs.create({
+          url: api.runtime.getURL('newtab.html'),
+          active: true,
+          windowId: loaderTab.windowId,
+          index: loaderTab.index
+        });
+      } catch (error) {
+        console.error('Could not create the replacement new-tab page.', error);
+        return false;
+      }
+
+      try {
+        await api.tabs.remove(loaderTab.id);
+        return true;
+      } catch (error) {
+        console.error('Could not close the new-tab loader.', error);
+        await api.tabs.remove(replacementTab.id).catch((cleanupError) => {
+          console.error('Could not remove the replacement new-tab page.', cleanupError);
+        });
+        return false;
+      }
+    })();
+  }
   if (message.type === 'connect') connect(message.room);
   if (message.type === 'find-match-step') {
     const tabId = sender.tab?.id || Number(message.tabId);
