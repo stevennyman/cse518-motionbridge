@@ -29,6 +29,10 @@
   let resumeMotionAfterReconnect = false;
   const iceQueue = [];
   let listening = false;
+  let wakeLockSentinel = null;
+  let wakeLockRequested = false;
+  let wakeLockRequestInProgress = false;
+  let wakeLockGestureRetryRequested = false;
   let baseline = null;
   let lastBeta = null;
   let lastGamma = null;
@@ -188,6 +192,72 @@
   function status(text, state = '') {
     statusEl.textContent = text;
     statusEl.dataset.state = state;
+    delete statusEl.dataset.wakeLockError;
+  }
+
+  function reportWakeLockError(message) {
+    status(message, 'error');
+    statusEl.dataset.wakeLockError = 'true';
+  }
+
+  function clearWakeLockError() {
+    if (!statusEl.dataset.wakeLockError) return;
+    status(listening ? 'Motion enabled' : 'Connected to your browser', 'connected');
+  }
+
+  async function requestScreenWakeLock(userInitiated = false) {
+    if (!wakeLockRequested || !desktopConnected || document.hidden) return;
+    if (wakeLockRequestInProgress) {
+      if (userInitiated) wakeLockGestureRetryRequested = true;
+      return;
+    }
+    if (wakeLockSentinel && !wakeLockSentinel.released) return;
+    wakeLockSentinel = null;
+    if (!navigator.wakeLock) {
+      reportWakeLockError('This browser does not support keeping the screen awake.');
+      return;
+    }
+
+    wakeLockRequestInProgress = true;
+    try {
+      const sentinel = await navigator.wakeLock.request('screen');
+      if (!wakeLockRequested || !desktopConnected || document.hidden) {
+        await sentinel.release();
+        return;
+      }
+      wakeLockSentinel = sentinel;
+      sentinel.addEventListener('release', () => {
+        if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+        if (wakeLockRequested && desktopConnected && !document.hidden) {
+          reportWakeLockError('The browser released the screen wake lock.');
+        }
+      }, { once: true });
+      clearWakeLockError();
+    } catch (error) {
+      if (error?.name === 'NotAllowedError' && !userInitiated) return;
+      reportWakeLockError('Could not keep the screen awake. Check browser support and permissions.');
+    } finally {
+      wakeLockRequestInProgress = false;
+      if (wakeLockGestureRetryRequested) {
+        wakeLockGestureRetryRequested = false;
+        void requestScreenWakeLock(true);
+      }
+    }
+  }
+
+  async function releaseScreenWakeLock() {
+    const sentinel = wakeLockSentinel;
+    wakeLockSentinel = null;
+    if (!sentinel || sentinel.released) return;
+    try {
+      await sentinel.release();
+    } catch (error) {
+      if (desktopConnected) {
+        reportWakeLockError('Could not release the screen wake lock.');
+      } else {
+        console.error('Could not release the screen wake lock.', error);
+      }
+    }
   }
 
   function send(type, extra = {}) {
@@ -321,6 +391,8 @@
     }
     autoReconnectEnabled = true;
     desktopConnected = false;
+    wakeLockRequested = false;
+    void releaseScreenWakeLock();
     clearTimeout(reconnectTimer);
     reconnectTimer = null;
     clearTimeout(reconnectProbeTimer);
@@ -376,6 +448,8 @@
     ws.addEventListener('close', () => {
       if (socket !== ws) return;
       desktopConnected = false;
+      wakeLockRequested = false;
+      void releaseScreenWakeLock();
       clearTimeout(pairingTimer);
       clearTimeout(reconnectProbeTimer);
       reconnectProbeTimer = null;
@@ -421,6 +495,8 @@
         motionButton.disabled = false;
         motionButton.textContent = motionSetupLabel();
         status('Connected to your browser', 'connected');
+        wakeLockRequested = true;
+        void requestScreenWakeLock();
         try { localStorage.setItem(ROOM_STORAGE_KEY, room); } catch {}
         const cleanUrl = new URL(location.href);
         if (cleanUrl.searchParams.has('room')) {
@@ -687,7 +763,11 @@
   }
 
   connectButton.addEventListener('click', () => connect());
-  motionButton.addEventListener('click', () => listening ? stopMotion() : enableMotion());
+  motionButton.addEventListener('click', () => {
+    if (desktopConnected) void requestScreenWakeLock(true);
+    if (listening) stopMotion();
+    else enableMotion();
+  });
   recalibrateButton.addEventListener('click', () => {
     if (!listening || lastBeta === null) return;
     baseline = { beta: lastBeta, gamma: lastGamma };
@@ -702,6 +782,8 @@
     announce('Recalibrated');
   });
   unpairButton.addEventListener('click', () => {
+    wakeLockRequested = false;
+    void releaseScreenWakeLock();
     autoReconnectEnabled = false;
     resumeMotionAfterReconnect = false;
     clearTimeout(pairingTimer);
@@ -735,9 +817,15 @@
   });
   roomInput.addEventListener('input', () => { roomInput.value = roomInput.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) resumePhoneConnection();
+    if (!document.hidden) {
+      if (wakeLockRequested) void requestScreenWakeLock();
+      resumePhoneConnection();
+    }
   });
-  window.addEventListener('pageshow', resumePhoneConnection);
+  window.addEventListener('pageshow', () => {
+    if (wakeLockRequested) void requestScreenWakeLock();
+    resumePhoneConnection();
+  });
   window.addEventListener('online', resumePhoneConnection);
   const queryRoom = new URLSearchParams(location.search).get('room');
   let savedRoom = '';
